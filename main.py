@@ -44,10 +44,10 @@ MAX_CHARS = 200
 def build_line() -> str:
     """Return the single apology line, validated against the gate."""
     line = LINE.strip()
+    # LINE is stripped first, so an empty or whitespace-only line is
+    # caught by this one check (no separate whitespace-only branch).
     if not line:
         raise ValueError("apology must not be empty")
-    if not line.strip():
-        raise ValueError("apology must not be only whitespace")
     # The sealed gate counts characters, not bytes: len() on the str
     # matches the scorer's 1-200 character check for this text.
     if "\n" in line or "\r" in line:
